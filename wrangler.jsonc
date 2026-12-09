@@ -1,0 +1,10 @@
+{
+  // Static site for the Motion Lab app. Home: motion.sammartano.science.
+  "name": "motion",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": true },
+  "routes": [
+    { "pattern": "motion.sammartano.science", "custom_domain": true }
+  ]
+}
