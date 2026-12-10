@@ -3,76 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Motion Lab turns a video into a science investigation on iPad. Tap what moved, watch its path appear, and read its speed, height and distance. Everything stays on the device.">
-<link rel="icon" type="image/png" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<title>Motion Lab · See how things move</title>
-<link rel="stylesheet" href="site.css">
-<meta property="og:title" content="Motion Lab">
-<meta property="og:description" content="Record it. See the motion. A video motion lab for iPad.">
-<meta property="og:image" content="https://motion.sammartano.science/img/og.png">
+<title>Motion Lab: Video Physics, Motion Tracking on iPad and Mac</title>
+<meta name="description" content="Motion Lab turns any video into a physics lab on iPad and Mac. Tap what moved to see its path, then measure speed and height, graph it and export the data.">
+<link rel="canonical" href="https://motion.sammartano.science/">
+<meta name="apple-itunes-app" content="app-id=6845228850">
+<meta property="og:site_name" content="Motion Lab">
+<meta property="og:title" content="Motion Lab: Video Physics, Motion Tracking on iPad and Mac">
+<meta property="og:description" content="Motion Lab turns any video into a physics lab on iPad and Mac. Tap what moved to see its path, then measure speed and height, graph it and export the data.">
+<meta property="og:image" content="https://motion.sammartano.science/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A basketball shot with the ball's path drawn over the video, coloured from slow to fast.">
+<meta property="og:url" content="https://motion.sammartano.science/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Motion Lab: Video Physics", "alternateName": "Motion Lab", "description": "Motion Lab turns any video into a physics lab on iPad and Mac. Tap what moved to see its path, then measure speed and height, graph it and export the data.", "operatingSystem": "iPadOS 26 or later; macOS 26 or later on Apple silicon", "applicationCategory": "EducationalApplication", "url": "https://motion.sammartano.science/", "downloadUrl": "https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850", "installUrl": "https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850", "image": "https://motion.sammartano.science/img/icon.png", "screenshot": "https://motion.sammartano.science/img/path.webp", "author": {"@type": "Person", "name": "Michael Sammartano", "url": "https://sammartano.science/"}, "publisher": {"@type": "Person", "name": "Michael Sammartano", "url": "https://sammartano.science/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I need to run Motion Lab?", "acceptedAnswer": {"@type": "Answer", "text": "An iPad with iPadOS 26 or later. It also runs on a Mac with Apple silicon (M1 or later) and macOS 26 or later. No internet connection is needed."}}, {"@type": "Question", "name": "Is it a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Motion Lab is a one-time purchase on the App Store, with no subscription and no in-app purchases. Family Sharing is supported."}}, {"@type": "Question", "name": "Does Motion Lab collect any data?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts, no ads and no tracking, and the app contains no networking code. Videos are analysed on the device and are never uploaded."}}, {"@type": "Question", "name": "Why are my numbers in pixels?", "acceptedAnswer": {"@type": "Answer", "text": "The app needs to know how big things are. Open Ruler, line it up with something of known length in the video, such as a metre stick, and type its length. Numbers then show in metres, centimetres, feet or inches."}}, {"@type": "Question", "name": "Do I need Apple Intelligence?", "acceptedAnswer": {"@type": "Answer", "text": "Only for Ask the video, which answers questions about the motion on devices with Apple Intelligence turned on. Tracking, measuring, graphs and “What happened here?” work without it."}}, {"@type": "Question", "name": "Can my school buy it for a class set of iPads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Motion Lab is available for volume purchase through Apple School Manager, with licences that can be assigned to devices. Students do not need accounts in the app."}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
-  <a class="mark" href="./" aria-label="Motion Lab home"><img src="img/icon.png" width="36" height="36" alt="">Motion Lab</a>
-  <nav aria-label="Site"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <a class="mark" href="./" aria-label="Motion Lab home"><img src="img/icon-64.webp" width="32" height="32" alt="">Motion Lab</a>
+  <nav id="site-nav" aria-label="Site">
+    <a href="#features">Features</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#faq">FAQ</a>
+    <a href="support.html">Support</a>
+    <a class="nav-store" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850">Get it on the App Store</a>
+  </nav>
+  <button type="button" class="icon-btn theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  <button type="button" class="icon-btn menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <a class="btn" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850">App Store</a>
 </div></header>
-<main>
-<div class="wrap hero">
-  <p class="eyebrow">For iPad · Made for science class</p>
-  <h1>Record it.<br>See the motion.</h1>
-  <p class="lede">Motion Lab turns any video into an investigation. Tap the thing that moved, and its path, speed and height appear on top of the video.</p>
-  <span class="soon">Coming soon to the App Store</span>
-  <p class="note">iPad with iPadOS 26 or later. Also runs on Mac with Apple silicon.</p>
-</div>
-<div class="wrap"><img class="shot" src="img/path.jpg" width="1800" height="1350" alt="Motion Lab on iPad: a basketball shot with the ball's path drawn over the video, coloured from slow to fast."></div>
+<main id="main">
+<section class="wrap hero" aria-labelledby="hero-h">
+  <p class="eyebrow">Video physics for science class</p>
+  <h1 id="hero-h">Record it.<br>See the motion.</h1>
+  <p class="lede">Film a throw, a jump or a toy car. Tap the thing that moved, and its path, speed and height appear on the video.</p>
+  <div class="badges">
+    <a class="badge" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850"><img class="on-light" src="img/app-store-badge-black.svg" width="150" height="50" alt="Download on the App Store"><img class="on-dark" src="img/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store"></a>
+    <a class="badge" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850?platform=mac"><img class="on-light" src="img/mac-app-store-badge-black.svg" width="195" height="50" alt="Download on the Mac App Store"><img class="on-dark" src="img/mac-app-store-badge-white.svg" width="195" height="50" alt="Download on the Mac App Store"></a>
+  </div>
+  <p class="devices">For iPad. Also runs on Mac with Apple silicon.</p>
+  <div class="hero-shot"><img class="frame" src="img/path.webp" srcset="img/path-900.webp 900w, img/path.webp 1800w" sizes="(max-width: 1080px) 100vw, 1040px" width="1800" height="1350" alt="Motion Lab on iPad: a basketball shot with the ball&#39;s path drawn over the video, coloured from slow to fast." fetchpriority="high"></div>
+</section>
 
-<section><div class="wrap">
-  <div class="hatch" aria-hidden="true"></div>
-  <p class="eyebrow" style="margin-top:32px">How it works</p>
-  <h2>Three steps from video to data.</h2>
-  <div class="steps">
-    <div><p class="n">01</p><h3>Record or import</h3><p>Film a throw, a jump or a toy car with the iPad camera, or bring in a video from Photos or Files.</p></div>
-    <div><p class="n">02</p><h3>Tap what moved</h3><p>Tap a ball, drag a box around a thing, or pick a person. Motion Lab follows it through the clip.</p></div>
-    <div><p class="n">03</p><h3>See and measure</h3><p>Watch the path draw itself. Open Numbers for speed, distance and height, or Graph to see how they change.</p></div>
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">How it works</p><h2 id="how-h">Three steps from video to data.</h2></div>
+    <ol class="steps reveal">
+      <li><p class="n">01</p><h3>Record or import</h3><p>Film with the iPad camera, or bring in a video from Photos or Files.</p></li>
+      <li><p class="n">02</p><h3>Tap what moved</h3><p>Tap a ball, drag a box around a thing, or pick a person. Motion Lab follows it through the clip.</p></li>
+      <li><p class="n">03</p><h3>See and measure</h3><p>Watch the path draw itself, coloured from slow to fast. Then open the numbers and the graph.</p></li>
+    </ol>
   </div>
+</section>
 
-  <div class="row">
-    <img class="shot" src="img/graph.jpg" width="1800" height="1350" alt="The Graph panel showing the ball's speed over time beside the video.">
-    <div><p class="eyebrow">Numbers and graphs</p><h2>Real measurements, honestly labelled.</h2>
-      <p>Speed, distance, height and time come from the video's own frame times. Drag along the graph and the video follows.</p>
-      <p>Add a ruler by marking something of known length, and pixels become metres, centimetres, feet or inches. Until then the app says plainly that numbers are in pixels.</p></div>
+<section class="sec alt" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">What you can do</p><h2 id="features-h">Turn any clip into a motion lab.</h2></div>
+    <div class="feature reveal">
+      <div class="feature-copy"><h3>Read speed, height and distance.</h3>
+        <p>Time, distance, speed and height come from the video&#39;s own frame times. A summary says what happened in plain words.</p>
+        <p>Mark something of known length with the Ruler, and pixels become metres, centimetres, feet or inches. Until then, numbers are clearly marked as pixels.</p></div>
+      <img class="frame" src="img/numbers.webp" srcset="img/numbers-900.webp 900w, img/numbers.webp 1800w" sizes="(max-width: 800px) 100vw, 640px" width="1800" height="1350" alt="The Numbers panel beside the video: time, distance, speed and height of the ball, with a summary that reads It flew high and fast." loading="lazy" decoding="async">
+    </div>
+    <div class="feature flip reveal">
+      <div class="feature-copy"><h3>Scrub a graph. The video follows.</h3>
+        <p>Graph speed, acceleration and position over time. Drag along the graph and the video moves to that moment.</p></div>
+      <img class="frame" src="img/graph.webp" srcset="img/graph-900.webp 900w, img/graph.webp 1800w" sizes="(max-width: 800px) 100vw, 640px" width="1800" height="1350" alt="The Graph panel showing the ball&#39;s speed over time beside the video." loading="lazy" decoding="async">
+    </div>
+    <div class="feature reveal">
+      <div class="feature-copy"><h3>Ask what happened.</h3>
+        <p>Tap “What happened here?” at any moment for a plain description: going up, slowing down, the highest point, a bounce.</p>
+        <p>On devices with Apple Intelligence, Ask the video answers questions such as “When was it fastest?” from the measured data, on the device.</p></div>
+      <img class="frame" src="img/moment.webp" srcset="img/moment-900.webp 900w, img/moment.webp 1800w" sizes="(max-width: 800px) 100vw, 640px" width="1800" height="1350" alt="A card under the video reads Going up: it is moving upward right now, with its speed and height." loading="lazy" decoding="async">
+    </div>
+    <div class="feature flip reveal">
+      <div class="feature-copy"><h3>Hand in a picture, a video or the data.</h3>
+        <p>Export a still or a video with the motion drawn on it, with or without a title and numbers. Spreadsheet data (CSV) is ready for a lab report.</p></div>
+      <img class="frame" src="img/share.webp" srcset="img/share-900.webp 900w, img/share.webp 1800w" sizes="(max-width: 800px) 100vw, 640px" width="1800" height="1350" alt="The Share sheet with Picture and Video options, a title and numbers switch, and a spreadsheet data export." loading="lazy" decoding="async">
+    </div>
+    <div class="facts reveal">
+      <div><h3>Six ways to see it</h3><p>Path, Dots, Arrows, Ghosts, Speed and Forces views of the same motion.</p></div>
+      <div><h3>Follow a person</h3><p>Track a thing, or a person&#39;s head, hands, hips or feet.</p></div>
+      <div><h3>Frame by frame</h3><p>Step one frame at a time, play in slow motion, and trim to the part that matters.</p></div>
+      <div><h3>Fix it by hand</h3><p>Drag any dot that is in the wrong place. The app jumps to frames it is unsure about.</p></div>
+    </div>
   </div>
-  <div class="row">
-    <div><p class="eyebrow">Explanations</p><h2>"What happened here?"</h2>
-      <p>Tap any moment and Motion Lab describes it in plain words: going up, slowing down, the highest point, a bounce.</p>
-      <p>On an iPad with Apple Intelligence, Ask the video answers questions such as "When was it fastest?" using the measured data, on the device.</p></div>
-    <img class="shot" src="img/moment.jpg" width="1800" height="1350" alt="A card under the video reads: Going up. It is moving upward at a steady speed right now.">
-  </div>
-  <div class="row">
-    <img class="shot" src="img/share.jpg" width="1800" height="1350" alt="The Share sheet with Picture and Video options and a spreadsheet export.">
-    <div><p class="eyebrow">Share</p><h2>Hand in a picture, a video or the data.</h2>
-      <p>Export a still or a video with the motion drawn on it, with or without a title and numbers. Spreadsheet data (CSV) is there for lab reports.</p></div>
-  </div>
-</div></section>
+</section>
 
-<section class="band"><div class="wrap">
-  <p class="eyebrow">In the app</p>
-  <h2>Built for a classroom.</h2>
-  <div class="cards">
-    <div><h3>Six ways to see it</h3><p>Path, Dots, Arrows, Ghosts, Speed and Forces views of the same motion.</p></div>
-    <div><h3>Frame by frame</h3><p>Step one frame at a time, play at slower speeds, and trim to the part that matters.</p></div>
-    <div><h3>Fix it by hand</h3><p>If a dot is in the wrong place, drag it. The app jumps to frames it is unsure about.</p></div>
-    <div><h3>Works offline</h3><p>Videos are analysed on the iPad. Nothing is uploaded, and no internet is needed.</p></div>
-    <div><h3>No accounts</h3><p>No sign-in, no ads and no tracking. Fine for shared and managed school iPads.</p></div>
-    <div><h3>Originals untouched</h3><p>Motion Lab works on its own copy of a video. Your original is never changed.</p></div>
+<section class="sec" id="teachers" aria-labelledby="teachers-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">For teachers</p><h2 id="teachers-h">Made for a science classroom.</h2>
+      <p class="lede">Students film their own experiments and measure them. You get a lab that runs on the iPads you already have.</p></div>
+    <div class="teach reveal">
+      <div><h3>Fits your motion unit</h3><p>Position, speed and acceleration, measured from real video and graphed over time. The Forces view and frame-by-frame stepping support discussion of what changed and why.</p></div>
+      <div><h3>A simple lab routine</h3><p>Film, tap what moved, measure. Students hand in a picture or video with the motion drawn on it, or CSV data for a spreadsheet and lab report.</p></div>
+      <div><h3>Private by design</h3><p>No accounts, no ads, no tracking and no data collection. Videos of students stay on the iPad they were recorded on. Read the <a href="privacy.html">privacy policy</a>.</p></div>
+      <div><h3>Works offline</h3><p>Videos are analysed on the device. No internet is needed, and originals in Photos are never changed. Shared and managed iPads work well.</p></div>
+    </div>
+    <div class="teach-more reveal">
+      <a class="link" href="https://sammartano.science/">Free classroom simulations at sammartano.science</a>
+      <a class="link" href="support.html">Tips for a good track</a>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="sec alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">FAQ</p><h2 id="faq-h">Questions, answered.</h2></div>
+    <div class="faq reveal">
+      <details><summary>What do I need to run Motion Lab?</summary><p>An iPad with iPadOS 26 or later. It also runs on a Mac with Apple silicon (M1 or later) and macOS 26 or later. No internet connection is needed.</p></details>
+      <details><summary>Is it a subscription?</summary><p>No. Motion Lab is a one-time purchase on the App Store, with no subscription and no in-app purchases. Family Sharing is supported.</p></details>
+      <details><summary>Does Motion Lab collect any data?</summary><p>No. There are no accounts, no ads and no tracking, and the app contains no networking code. Videos are analysed on the device and are never uploaded.</p></details>
+      <details><summary>Why are my numbers in pixels?</summary><p>The app needs to know how big things are. Open Ruler, line it up with something of known length in the video, such as a metre stick, and type its length. Numbers then show in metres, centimetres, feet or inches.</p></details>
+      <details><summary>Do I need Apple Intelligence?</summary><p>Only for Ask the video, which answers questions about the motion on devices with Apple Intelligence turned on. Tracking, measuring, graphs and “What happened here?” work without it.</p></details>
+      <details><summary>Can my school buy it for a class set of iPads?</summary><p>Yes. Motion Lab is available for volume purchase through Apple School Manager, with licences that can be assigned to devices. Students do not need accounts in the app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="closing-h">
+  <div class="wrap reveal">
+    <img class="app-icon" src="img/icon-128.webp" width="96" height="96" alt="Motion Lab app icon" loading="lazy">
+    <h2 id="closing-h">Your next video is a physics lab.</h2>
+    <p class="lede">Get Motion Lab for iPad and Mac. No accounts, no ads, no internet needed.</p>
+    <div class="badges">
+    <a class="badge" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850"><img class="on-light" src="img/app-store-badge-black.svg" width="150" height="50" alt="Download on the App Store"><img class="on-dark" src="img/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store"></a>
+    <a class="badge" href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850?platform=mac"><img class="on-light" src="img/mac-app-store-badge-black.svg" width="195" height="50" alt="Download on the Mac App Store"><img class="on-dark" src="img/mac-app-store-badge-white.svg" width="195" height="50" alt="Download on the Mac App Store"></a>
+  </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <span>Motion Lab, made by Mike Sammartano</span>
-  <nav aria-label="Footer"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<footer class="foot"><div class="wrap">
+  <p class="maker"><a href="https://sammartano.science/">A Sammartano.Science app</a>, made by Mike Sammartano for science classrooms.</p>
+  <div>
+    <h2>More apps for science class</h2>
+    <ul class="sibling-apps">
+      <li><a href="https://topos.sammartano.science/"><img src="img/topos-icon.webp" width="28" height="28" alt="" loading="lazy">Topos Lab</a></li>
+      <li><a href="https://geos.sammartano.science/"><img src="img/geos-icon.webp" width="28" height="28" alt="" loading="lazy">Geos: Rocks and Minerals</a></li>
+    </ul>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="./">Motion Lab</a><a href="https://apps.apple.com/us/app/motion-lab-video-physics/id6845228850">App Store</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://sammartano.science/">Free simulations</a>
+  </nav>
 </div></footer>
 </body>
 </html>
