@@ -1,0 +1,67 @@
+/* The Sammartano.Science design, as on the main site (dark, calm and rounded): one layer over site.css, loaded after it.
+   Same tokens as the library: black page, #1d1d1f surfaces, 16px cards, 24px panels, pill buttons, a white primary pill,
+   a blue text link, no hairlines. Dark is the default; a saved light choice still works. */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #050506; --bg-alt: #0b0b0c; --card: #1d1d1f; --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #86868b;
+  --line: #1d1d1f; --line-2: #3a3a3c; --blue: #2997ff; --bar: #050506; --surface: #1d1d1f; --hover: #2c2c2e;
+  --r-card: 16px; --r-panel: 24px; --r-pill: 980px; --pad: 48px; color-scheme: dark;
+}
+:root[data-theme="light"], :root.light {
+  --bg: #fff; --bg-alt: #f5f5f7; --card: #f5f5f7; --ink: #1d1d1f; --ink-2: #424245; --ink-3: #6e6e73;
+  --line: #f5f5f7; --line-2: #d2d2d7; --blue: #0071e3; --bar: #fff; --surface: #f5f5f7; --hover: #ebebed; color-scheme: light;
+}
+body { background: var(--bg); }
+.wrap { width: min(1200px, 100% - 2 * var(--pad)); }
+.narrow { width: min(760px, 100% - 2 * var(--pad)); }
+@media (max-width: 600px) { :root { --pad: 20px; } }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.035em; }
+.hero h1, .doc-head h1 { letter-spacing: -0.04em; }
+.eyebrow { color: var(--ink-3); font-weight: 500; }
+a { text-decoration-color: transparent; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .15s; }
+a:hover { text-decoration-color: currentColor; }
+.btn, .bar nav a, .sibling-apps a, .foot a, .mark, .badge, .points a { text-decoration: none; }
+
+/* header: wordmark, quiet links, a white pill; no bar, no line */
+header.bar { background: var(--bg); border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.bar .wrap { min-height: 64px; gap: 8px; }
+.bar nav a { color: var(--ink-2); font-size: 15px; padding: 12px 12px; border-radius: var(--r-pill); }
+.bar nav a:hover { color: var(--ink); }
+.mark { font-weight: 600; letter-spacing: -0.015em; }
+.mark img { border-radius: 22.5%; }
+.icon-btn:hover { background: var(--surface); }
+
+/* buttons: a white pill, and a quiet dark pill */
+.btn { border: 0; border-radius: var(--r-pill); padding: 0 22px; font-weight: 500; font-size: 15px; transition: background-color .15s, opacity .15s; }
+.btn-primary { background: var(--ink); color: var(--bg); filter: none; }
+.btn-primary:hover { filter: none; opacity: .88; }
+.btn-quiet { background: var(--surface); color: var(--ink); border: 0; }
+.btn-quiet:hover { background: var(--hover); border: 0; }
+.bar .btn { padding: 0 18px; }
+
+/* surfaces: rounded, no outline */
+.frame { border: 0; border-radius: var(--r-panel); background: var(--card); }
+.hero-shots .phone.frame, .feature-shot.phone .frame, .feature-shot.phone { border-radius: 28px; }
+.frame img { border-radius: inherit; }
+.section { border-top: 0; padding-block: clamp(64px, 9vw, 112px); }
+.section.alt { background: var(--bg); }
+.points { border-top: 0; display: grid; gap: 8px; }
+.points li { border: 0; padding: 14px 18px; border-radius: 12px; background: var(--surface); color: var(--ink-2); font-size: 15px; }
+#teachers .grid { border: 0; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#teachers .cell { border: 0; border-radius: var(--r-card); background: var(--surface); padding: 26px 24px 28px; }
+#faq details { border: 0; background: var(--surface); border-radius: var(--r-card); margin-bottom: 8px; padding: 0 22px; }
+#faq details:first-of-type { border-top: 0; }
+#faq summary { min-height: 64px; }
+#faq summary::after { color: var(--ink-3); }
+.short { border: 0; border-radius: var(--r-card); background: var(--surface); }
+.doc-head { border-bottom: 0; }
+.doc details { border: 0; background: var(--surface); border-radius: 12px; padding: 2px 18px; margin-bottom: 8px; }
+
+/* footer */
+footer.foot { border-top: 0; background: var(--bg); }
+.sibling-apps img, .closing .app-icon { border-radius: 22.5%; }
+.foot a { color: var(--ink-2); } .foot a:hover { color: var(--ink); text-decoration: none; }
+@media (max-width: 820px) {
+  #teachers .grid { grid-template-columns: minmax(0, 1fr); }
+  .bar nav { background: var(--bg); border: 0; border-radius: 0 0 var(--r-card) var(--r-card); left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; }
+  .bar nav a { border-bottom: 0; border-radius: 12px; }
+}
