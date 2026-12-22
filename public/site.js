@@ -1,20 +1,23 @@
-// Theme toggle, phone menu and reveal on scroll.
+// The same file on all four app sites: the theme button, the phone menu, the header's hairline and the one-time rise.
 (function () {
-  var bar = document.querySelector('header.bar');
-  var theme = document.querySelector('.theme');
-  function label() { if (theme) theme.setAttribute('aria-label', document.documentElement.classList.contains('dark') ? 'Use light theme' : 'Use dark theme'); }
-  if (theme) { label(); theme.addEventListener('click', function () { window.__toggleTheme(); label(); }); }
-  var menu = document.querySelector('.menu');
-  if (menu && bar) {
-    function setOpen(open) { bar.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); }
-    menu.addEventListener('click', function () { setOpen(!bar.classList.contains('open')); });
-    bar.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); menu.focus(); } });
+  var root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tb = document.querySelector('[data-theme-toggle]');
+  if (tb && window.__setTheme) {
+    var sync = function () { tb.setAttribute('aria-label', root.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode'); };
+    sync(); document.addEventListener('themechange', sync);
+    tb.addEventListener('click', function () {
+      var next = root.classList.contains('dark') ? 'light' : 'dark';
+      if (document.startViewTransition && !reduce) document.startViewTransition(function () { window.__setTheme(next); }); else window.__setTheme(next);
+    });
   }
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach(function (el) { io.observe(el); });
+  var bar = document.querySelector('.bar'), menu = bar.querySelector('.menu'), main = document.getElementById('main'), foot = document.querySelector('.foot');
+  function open(o) { bar.classList.toggle('open', o); menu.setAttribute('aria-expanded', String(o)); menu.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); root.style.overflow = o ? 'hidden' : ''; main.inert = foot.inert = o; }
+  menu.addEventListener('click', function () { open(!bar.classList.contains('open')); });
+  bar.querySelector('.nav').addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
+  matchMedia('(min-width: 781px)').addEventListener('change', function (e) { if (e.matches) open(false); });
+  function line() { root.classList.toggle('scrolled', scrollY > 8); } addEventListener('scroll', line, { passive: true }); line();
+  var parts = [].slice.call(document.querySelectorAll('.rise'));
+  if (!('IntersectionObserver' in window) || reduce) parts.forEach(function (p) { p.classList.add('in'); });
+  else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' }); parts.forEach(function (p) { io.observe(p); }); }
 })();
