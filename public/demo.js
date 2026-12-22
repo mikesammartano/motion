@@ -31,14 +31,15 @@
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   function fit(el, ctx) { const d = Math.min(devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight; if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) { el.width = Math.round(w * d); el.height = Math.round(h * d); } ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h); return [w, h]; }
 
-  let S = 1, OX = 0, OY = 0; const X = (x) => OX + x * S, Y = (y) => OY - y * S;
+  let S = 1, OX = 0, OY = 0, TOP = 4.9; const X = (x) => OX + x * S, Y = (y) => OY - y * S;
   function drawCourt() {
     const [w, h] = fit(cv, c), ink = css('--ink'), soft = css('--ink-3'), line = css('--line-2');
-    S = Math.min(w / 6.9, h / 5.35); OX = (w - 5.6 * S) / 2 + 0.35 * S; OY = h - Math.max(30, 0.42 * S);
+    if (!aim) TOP = Math.max(4.9, ...track.map((p) => p.y + 0.4)); // a high throw makes the court smaller, so the ball stays in view
+    S = Math.min(w / 6.9, h / (TOP + 0.45)); OX = (w - 5.6 * S) / 2 + 0.35 * S; OY = h - Math.max(30, 0.42 * S);
     c.lineCap = 'round'; c.lineJoin = 'round';
     // height marks, so the picture can be read as a measurement
     c.font = '500 11px Inter, sans-serif'; c.textBaseline = 'middle';
-    for (let m = 1; m <= 4; m++) { c.strokeStyle = line; c.globalAlpha = 0.5; c.lineWidth = 1; c.setLineDash([2, 6]); c.beginPath(); c.moveTo(40, Y(m)); c.lineTo(w - 16, Y(m)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; c.fillStyle = soft; c.fillText(m + ' m', 14, Y(m)); }
+    for (let m = 1; m <= Math.max(4, TOP - 0.6); m++) { c.strokeStyle = line; c.globalAlpha = 0.5; c.lineWidth = 1; c.setLineDash([2, 6]); c.beginPath(); c.moveTo(40, Y(m)); c.lineTo(w - 16, Y(m)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1; c.fillStyle = soft; c.fillText(m + ' m', 14, Y(m)); }
     c.strokeStyle = line; c.lineWidth = 2; c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(w, Y(0)); c.stroke();
     // post, board, rim and net
     c.strokeStyle = soft; c.lineWidth = Math.max(3, 0.07 * S); c.beginPath(); c.moveTo(X(BX + 0.55), Y(0)); c.lineTo(X(BX + 0.55), Y(3)); c.lineTo(X(BX + 0.05), Y(3.35)); c.stroke();

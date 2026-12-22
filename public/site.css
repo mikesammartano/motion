@@ -141,6 +141,8 @@ a:hover { text-decoration-color: currentColor; }
 .demo__side--list { padding: 22px 10px 0 14px; } .demo__side--list > .h4 { padding: 0 12px 10px; display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
 .demo__side--list > .h4 button { min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: var(--fill); color: var(--on-fill); font-size: 13px; font-weight: 500; cursor: pointer; }
 .history { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; counter-reset: n; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+/* once it scrolls, the entry leaving at the top fades instead of being sliced */
+.history.scrolled { -webkit-mask-image: linear-gradient(transparent, #000 44px); mask-image: linear-gradient(transparent, #000 44px); }
 .history li { counter-increment: n; } .history button { position: relative; display: grid; gap: 1px; width: 100%; padding: 9px 12px 9px 44px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; transition: background-color var(--fast), opacity var(--fast); }
 .history button::before { content: counter(n); position: absolute; left: 12px; top: 10px; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--track); font-size: 12px; font-weight: 600; line-height: 1; }
 .history button:hover, .history [aria-current] { background: var(--hover); } .history [aria-current]::before { background: var(--blue); color: #fff; } html.dark .history [aria-current]::before { color: #000; }
