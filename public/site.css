@@ -10,6 +10,7 @@
   --bg: #fff; --card: #f5f5f7; --hover: #ececef; --well: #f0f0f3; --track: #dedee3;
   --ink: #1d1d1f; --ink-2: #515154; --ink-3: #5c5c60; --line-2: #cfcfd5; --hair: rgb(0 0 0 / 0.1);
   --blue: #0066cc; --fill: #1d1d1f; --on-fill: #fff; --photo: 1; --shade: 0.26;
+  --n1: #e2540a; --n2: #e0246c; --n3: #8a3cf0; --n4: #2b67f0; --halo: rgb(122 60 240 / 0.28);
   --r-card: 16px; --r-panel: 24px; --r-pill: 980px; --pad: 48px; --max: 1200px; --bar-h: 64px; --gap: 20px;
   --fast: 150ms cubic-bezier(0.25, 0.1, 0.25, 1); --slow: 560ms cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
@@ -18,6 +19,7 @@ html.dark {
   --bg: #050506; --card: #1d1d1f; --hover: #2c2c2e; --well: #161617; --track: #3a3a3c;
   --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #98989d; --line-2: #48484a; --hair: rgb(255 255 255 / 0.1);
   --blue: #2997ff; --fill: #f5f5f7; --on-fill: #000; --photo: 0.93; --shade: 1;
+  --n1: #ff9a4a; --n2: #ff4f86; --n3: #b05cff; --n4: #4d8dff; --halo: rgb(122 60 240 / 0.5);
   color-scheme: dark;
 }
 @media (max-width: 1023px) { :root { --pad: 32px; } }
@@ -48,6 +50,10 @@ a:hover { text-decoration-color: currentColor; }
 .h4 { font-size: 17px; line-height: 1.35; letter-spacing: -0.012em; }
 .h1 span, .h2 span { display: block; color: var(--ink-3); }
 .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: var(--ink-2); }
+/* The Nightfall gradient of the app icons: the second line of the headline, and a soft light behind the icon at the end */
+.h1 span { width: fit-content; max-width: 100%; margin-bottom: -0.14em; padding: 0 0.06em 0.14em 0; background: linear-gradient(90deg, var(--n1), var(--n2) 36%, var(--n3) 70%, var(--n4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .h1 span { background: none; color: CanvasText; } }
+@media print { .h1 span { background: none; color: var(--ink-3); } }
 .meta { font-size: 14px; line-height: 1.45; color: var(--ink-3); }
 
 /* ---- pills and badges ---- */
@@ -210,7 +216,7 @@ summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right:
 details > p, details > div { padding: 0 0 22px; max-width: 42em; color: var(--ink-2); font-size: 16px; } details > div p + p { margin-top: 10px; }
 
 /* ---- .closing and .family ---- */
-.closing { text-align: center; } .closing .icon { width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 22.5%; } .closing .lede { margin: 16px auto 0; max-width: 34em; } .closing .badges { justify-content: center; margin-top: 30px; } .closing .meta { margin-top: 18px; } .closing .soon { margin-top: 30px; }
+.closing { text-align: center; } .closing .icon { width: 112px; height: 112px; margin: 0 auto 28px; border-radius: 22.5%; box-shadow: 0 0 90px var(--halo); } .closing .lede { margin: 16px auto 0; max-width: 34em; } .closing .badges { justify-content: center; margin-top: 30px; } .closing .meta { margin-top: 18px; } .closing .soon { margin-top: 30px; }
 .family .h4 { margin-bottom: 18px; color: var(--ink-3); font-weight: 500; } .family ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .family a { display: flex; align-items: center; gap: 16px; height: 100%; padding: 20px; border-radius: var(--r-card); background: var(--card); color: var(--ink); text-decoration: none; transition: background-color var(--fast); } .family a:hover { background: var(--hover); }
 .family img { flex: none; width: 60px; height: 60px; border-radius: 22.5%; } .family b { display: block; font-weight: 600; letter-spacing: -0.012em; } .family span span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
