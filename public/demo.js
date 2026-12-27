@@ -47,7 +47,7 @@
     c.strokeStyle = soft; c.lineWidth = 1; for (let i = 0; i <= 4; i++) { c.beginPath(); c.moveTo(X(HX - RR + i * RR / 2), Y(HY)); c.lineTo(X(HX - RR * 0.55 + i * RR * 0.275), Y(HY - 0.42)); c.stroke(); }
     c.strokeStyle = '#ff6b2c'; c.lineWidth = Math.max(3, 0.045 * S); c.beginPath(); c.moveTo(X(HX - RR), Y(HY)); c.lineTo(X(BX), Y(HY)); c.stroke();
     if (aim) { // the arrow being pulled: its direction and length are the throw
-      const a = +angle.value * Math.PI / 180, l = +speed.value * 0.16, ex = X(X0 + Math.cos(a) * l), ey = Y(Y0 + Math.sin(a) * l); arrow(X(X0), Y(Y0), ex, ey, css('--blue'), 3);
+      const a = +angle.value * Math.PI / 180, l = +speed.value * 0.16, ex = X(X0 + Math.cos(a) * l), ey = Y(Y0 + Math.sin(a) * l); arrow(X(X0), Y(Y0), ex, ey, css('--ink'), 3);
       c.fillStyle = ink; c.font = '600 13px Inter, sans-serif'; c.fillText(speed.value + ' m/s at ' + angle.value + '°', Math.min(ex + 14, w - 130), ey - 8);
     } else {
       const n = Math.floor(t * 60 + 1e-6), full = playing ? n : track.length - 1;
@@ -58,7 +58,7 @@
     const p = aim ? { x: X0, y: Y0 } : at(t), r = Math.max(9, BR * S), bx = X(p.x), by = Y(p.y), gr = c.createRadialGradient(bx - r * 0.35, by - r * 0.4, r * 0.1, bx, by, r);
     gr.addColorStop(0, '#ffb072'); gr.addColorStop(0.55, '#e8732c'); gr.addColorStop(1, '#a5430f'); c.fillStyle = gr; c.beginPath(); c.arc(bx, by, r, 0, 7); c.fill();
     c.strokeStyle = 'rgb(60 20 0 / 0.55)'; c.lineWidth = 1.2; c.save(); c.beginPath(); c.arc(bx, by, r, 0, 7); c.clip(); c.translate(bx, by); c.rotate(p.x * 1.6); c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); c.moveTo(r * 1.35 + r, 0); c.arc(r * 1.35, 0, r, 0, 7); c.moveTo(-r * 1.35 + r, 0); c.arc(-r * 1.35, 0, r, 0, 7); c.stroke(); c.restore();
-    if (!playing && !aim) { c.strokeStyle = css('--blue'); c.lineWidth = 2.5; c.beginPath(); c.arc(bx, by, r + 6, 0, 7); c.stroke(); }
+    if (!playing && !aim) { c.strokeStyle = css('--ink'); c.lineWidth = 2.5; c.beginPath(); c.arc(bx, by, r + 6, 0, 7); c.stroke(); }
   }
   function arrow(x0, y0, x1, y1, col, lw) { const a = Math.atan2(y1 - y0, x1 - x0), k = 5 + lw * 1.6; c.strokeStyle = c.fillStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - Math.cos(a) * k * 0.7, y1 - Math.sin(a) * k * 0.7); c.stroke(); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - k * Math.cos(a - 0.45), y1 - k * Math.sin(a - 0.45)); c.lineTo(x1 - k * Math.cos(a + 0.45), y1 - k * Math.sin(a + 0.45)); c.fill(); }
 
