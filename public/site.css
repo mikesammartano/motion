@@ -188,7 +188,7 @@ a:hover { text-decoration-color: currentColor; }
 @media (max-width: 859px) { .tile__t { padding: 26px 24px 24px; } .tile__p { margin-inline: 24px; max-height: min(480px, 92vw); } .tile__p--bleed { margin: 0; max-height: 420px; } .tile__p--phone { margin-inline: auto; max-height: 480px; } }
 /* a tablet held upright: the wide tiles stay, the others stand in pairs */
 @media (min-width: 640px) and (max-width: 859px) { .tile--7, .tile--5 { grid-column: span 6; height: 520px; } .tile--7 .tile__p, .tile--5 .tile__p { max-height: none; } .tile--7 .tile__p img { height: 100%; object-fit: cover; object-position: 0 0; } }
-.tile--7 .tile__p.tile__p--bleed img { object-position: 50% 0; }
+.tile--7 .tile__p.tile__p--bleed img { object-position: 50% 100%; }
 .steps { counter-reset: s; } .tile__t .steps li, .tile__t .steps li::before { all: unset; } .tile__t ol.steps { display: grid; gap: 18px; margin-top: 22px; }
 .tile__t .steps li { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; counter-increment: s; font-size: 16px; line-height: 1.45; color: var(--ink-2); } .tile__t .steps li::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hover); color: var(--ink); font-size: 14px; font-weight: 600; } .steps b { color: var(--ink); font-weight: 600; }
 
