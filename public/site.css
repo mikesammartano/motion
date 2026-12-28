@@ -1,5 +1,5 @@
-/* The six app sites of Sammartano Science: Topos Lab, Geos, Motion Lab, Layers, Resonance and Terra. This file, site.js and theme.js are
-   the same, byte for byte, on all six: change one, then copy it to the others. The look is the main site's (docs/REDESIGN.md in the
+/* The app sites of Sammartano Science: Topos, Rocks, Motions, Layers, Sounds, Earth, Forces, Explore and Alive. This file, site.js and theme.js
+   are the same, byte for byte, on all of them: change one, then copy it to the others. The look is the main site's (docs/REDESIGN.md in the
    science repository): the same colors, type, header, white pill, rounded surfaces and small grey footer, in light and dark.
    Order of a page: header, .hero, .demo, .tiles, .facts, #teachers, #faq, .closing, .family, footer. */
 
@@ -94,6 +94,9 @@ a:hover { text-decoration-color: currentColor; }
 }
 @media (max-width: 374px) { .act .btn { display: none; } }
 
+/* nine apps in the bar */
+@media (min-width: 900px) { .nav--all { gap: 20px; } } @media (min-width: 900px) and (max-width: 1199px) { .bar__in:has(.nav--all) { gap: 20px; } .nav--all { gap: 14px; } .nav--all a { font-size: 15px; } }
+
 /* ---- hero ---- */
 .hero { padding: 64px 0 44px; }
 .app { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
@@ -161,6 +164,14 @@ a:hover { text-decoration-color: currentColor; }
 .demo__view #section { cursor: crosshair; }
 @media (max-width: 860px) { .history { max-height: 220px; } }
 
+/* Forces: two trials, one color each */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 4px 0 20px; } .pair b { display: block; margin-top: 4px; font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .pair small { font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.k { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink-2); } .k::before { content: ""; width: 14px; height: 4px; border-radius: 2px; background: #2fa8cf; } .k--b::before { background: #ff6b2c; }
+/* Explore: the Moon in the sky. Alive: crayons */
+.seen { width: 132px; height: 132px; margin: 0 0 18px; border-radius: 24px; background: #10163a; }
+.tools .dot { flex: none; width: 40px; min-height: 40px; padding: 0; border-radius: 50%; background: var(--c); } .tools .dot:hover { background: var(--c); } .tools .dot[aria-pressed="true"] { background: var(--c); box-shadow: inset 0 0 0 3px var(--card), 0 0 0 2px var(--ink); }
+.dot--1 { --c: #0a84ff; } .dot--2 { --c: #ff9500; } .dot--3 { --c: #30b454; } .dot--4 { --c: #c644fc; }
+
 /* ---- sections ---- */
 .sec { padding-top: clamp(96px, 11vw, 152px); }
 .sec__head { max-width: 800px; margin-bottom: clamp(32px, 4vw, 48px); } .sec__head .lede { margin-top: 18px; max-width: 640px; }
@@ -188,7 +199,7 @@ a:hover { text-decoration-color: currentColor; }
 @media (max-width: 859px) { .tile__t { padding: 26px 24px 24px; } .tile__p { margin-inline: 24px; max-height: min(480px, 92vw); } .tile__p--bleed { margin: 0; max-height: 420px; } .tile__p--phone { margin-inline: auto; max-height: 480px; } }
 /* a tablet held upright: the wide tiles stay, the others stand in pairs */
 @media (min-width: 640px) and (max-width: 859px) { .tile--7, .tile--5 { grid-column: span 6; height: 520px; } .tile--7 .tile__p, .tile--5 .tile__p { max-height: none; } .tile--7 .tile__p img { height: 100%; object-fit: cover; object-position: 0 0; } }
-.tile--7 .tile__p.tile__p--bleed img { object-position: 50% 100%; }
+.tile--7 .tile__p.tile__p--bleed img { object-position: 50% 100%; } .tile--7 .tile__p.tile__p--top img, .tile--5 .tile__p--top img { object-position: 50% 0; }
 .steps { counter-reset: s; } .tile__t .steps li, .tile__t .steps li::before { all: unset; } .tile__t ol.steps { display: grid; gap: 18px; margin-top: 22px; }
 .tile__t .steps li { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; counter-increment: s; font-size: 16px; line-height: 1.45; color: var(--ink-2); } .tile__t .steps li::before { content: counter(s); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hover); color: var(--ink); font-size: 14px; font-weight: 600; } .steps b { color: var(--ink); font-weight: 600; }
 
@@ -231,6 +242,7 @@ details > p, details > div { padding: 0 0 22px; max-width: 42em; color: var(--in
 .family .h4 { margin-bottom: 18px; color: var(--ink-3); font-weight: 500; } .family ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
 .family a { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; height: 100%; padding: 20px; border-radius: var(--r-card); background: var(--card); color: var(--ink); text-decoration: none; transition: background-color var(--fast); } .family a:hover { background: var(--hover); }
 .family img { flex: none; width: 60px; height: 60px; border-radius: 22.5%; } .family b { display: block; font-weight: 600; letter-spacing: -0.012em; } .family span span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+@media (min-width: 860px) { .family--8 ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 859px) {
   .family ul { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: var(--r-panel); overflow: hidden; background: var(--card); }
   .family a { flex-direction: row; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 0; background: none; } .family img { width: 48px; height: 48px; }
@@ -258,3 +270,6 @@ details > p, details > div { padding: 0 0 22px; max-width: 42em; color: var(--in
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; } }
 @media print { .bar, .demo-wrap, .family { display: none; } .rise { opacity: 1 !important; transform: none !important; } }
+/* A picture shown whole, never cropped at the side: screens with a panel on the right. */
+@media (min-width: 860px) { .tile--7 .tile__p--whole { flex: none; } .tile--7 .tile__p--whole img { height: auto; } .tile--row .tile__p--whole { align-self: flex-end; margin: 36px 0 0 20px; height: auto; } .tile--row .tile__p--whole img { height: auto; } }
+.tiles + .meta { margin-top: 18px; }
