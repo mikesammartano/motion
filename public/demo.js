@@ -1,4 +1,4 @@
-// Motion Lab: a ball to throw on the landing page, in the app's own terms: the path coloured from slow to fast, dots at equal
+// Motions: a ball to throw on the landing page, in the app's own terms: the path coloured from slow to fast, dots at equal
 // times, arrows for velocity, and a speed graph that moves the ball when it is dragged. Real units and g = 9.8 m/s2, no air
 // drag. The hoop is 3.05 m up and 4.6 m away, a free throw. It is a drawing, not a video; the app measures real video.
 (() => {
